@@ -430,13 +430,16 @@ p, h1, h2 { margin: 0; }
   position: absolute;
   left: 10px;
   top: 117px;
-  width: 300px;
-  height: 244px;
+  width: calc(100% - 20px);
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
 }
 .footer-logo img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
   object-position: 50% 50%;
 }
 .copyright {
@@ -637,6 +640,12 @@ p, h1, h2 { margin: 0; }
     top: -1px;
     width: 382px;
     height: 215px;
+    overflow: hidden;
+  }
+  .footer-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
   /* Exact 1280 placement: logo left = 442 */
   .footer-logo { left: calc(50% - 640px + 442px); margin-left: 0; }
