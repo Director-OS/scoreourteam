@@ -1,0 +1,670 @@
+/* MRG review page — self-hosted copy of scoreourteam.com
+   Desktop layout is specified at 1280px. Mobile is the stacked Wix layout. */
+
+@font-face {
+  font-family: "Times New Roman";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/times-new-roman.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Palatino Linotype";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/palatino-linotype.otf") format("opentype");
+}
+@font-face {
+  font-family: "Palatino Linotype";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/palatino-linotype.otf") format("opentype");
+}
+@font-face {
+  font-family: "marck script";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/marck-script-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "marck script";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/marck-script-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "didot-w01-italic";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/didot-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "didot-w01-italic";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/didot-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "museo-slab-w01-100";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/museo-slab-100.woff2") format("woff2");
+}
+@font-face {
+  font-family: "futura-lt-w01-light";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/futura-lt-light.woff2") format("woff2");
+}
+@font-face {
+  font-family: "futura-lt-w01-light";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/futura-lt-light.woff2") format("woff2");
+}
+@font-face {
+  font-family: "helvetica-w01-light";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/helvetica-w01-light.woff2") format("woff2");
+}
+@font-face {
+  font-family: "comic sans ms";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/comic-sans-w01-regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "comic-sans-w01-regular";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/comic-sans-w01-regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "open sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/open-sans-regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "open sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/open-sans-bold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "open sans";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/open-sans-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "open sans";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/open-sans-bold-italic.woff2") format("woff2");
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #141414;
+}
+
+body {
+  color: #000;
+  font-family: "open sans", sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { border: 0; max-width: none; display: block; }
+a { color: inherit; }
+p, h1, h2 { margin: 0; }
+
+/* Fixed page background (jumping "sold" photo over charcoal) */
+.page-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 0;
+  background: rgb(20, 20, 20);
+  pointer-events: none;
+  overflow: hidden;
+}
+.page-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.site {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- MOBILE (default) ---------- */
+.hero {
+  position: relative;
+  height: 530px;
+  overflow: hidden;
+}
+.title {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  width: 300px;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  font-family: "Times New Roman", Times, serif;
+  font-weight: 400;
+  font-size: 46px;
+  line-height: normal;
+  color: rgb(21, 112, 151);
+  text-shadow:
+    #c8c8c8 1px 1px 0px,
+    #b4b4b4 0px 2px 0px,
+    #a0a0a0 0px 3px 0px,
+    rgba(140, 140, 140, 0.498) 0px 4px 0px,
+    #787878 0px 0px 0px,
+    rgba(0, 0, 0, 0.498) 0px 5px 10px;
+}
+.tagline {
+  position: absolute;
+  left: 10px;
+  top: 144px;
+  width: 300px;
+  margin: 0;
+  text-align: center;
+  font-family: "marck script", cursive;
+  font-weight: 400;
+  font-size: 39px;
+  line-height: normal;
+  color: #fff;
+  text-shadow: rgba(0, 0, 0, 0.4) 0px 4px 5px;
+}
+
+.intro { position: relative; }
+.intro-underlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+}
+.intro-grid { position: relative; }
+.intro-photo { height: 257px; overflow: hidden; }
+.intro-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+.intro-text-wrap { position: relative; }
+.intro-text-underlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.56);
+  pointer-events: none;
+}
+.intro-text {
+  position: relative;
+  width: auto;
+  margin: 20px;
+  color: #000;
+  font-family: "didot-w01-italic", serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: normal;
+  text-align: center;
+}
+.intro-text p + p { margin-top: 25px; }
+.intro-text .thanks { font-weight: 700; }
+.intro-text .signoff {
+  text-align: left;
+  margin-top: 25px;
+}
+.intro-text .signoff + .signoff { margin-top: 25px; }
+
+.links {
+  position: relative;
+  background: rgb(250, 250, 250);
+  padding: 20px 0 0;
+}
+.links h2 {
+  margin: 0 20px 20px;
+  text-align: center;
+  color: rgb(42, 42, 42);
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", serif;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: normal;
+}
+.rule {
+  height: 5px;
+  margin: 0 auto 10px;
+  border: 0;
+  border-top: 3px solid rgb(15, 15, 15);
+  background: transparent;
+}
+.rule-dark { width: 35px; }
+.rule-light {
+  width: 42px;
+  border-top-color: #fff;
+}
+
+.tiles { display: block; }
+.tile {
+  text-align: center;
+  padding: 20px 20px 20px;
+}
+.tile-btn {
+  display: block;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 50%;
+  overflow: hidden;
+  text-decoration: none;
+}
+.tile-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+.tile-zillow .tile-btn { width: 120px; height: 158px; }
+.tile-google .tile-btn { width: 110px; height: 146px; }
+.tile-realtor .tile-btn { width: 110px; height: 146px; margin-top: 20px; }
+.tile-facebook .tile-btn { width: 110px; height: 152px; }
+.tile-experience .tile-btn { width: 110px; height: 152px; }
+
+.tile-label {
+  display: block;
+  margin: 10px auto 10px;
+  color: rgb(15, 15, 15);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: normal;
+  text-align: center;
+  text-decoration: underline;
+}
+.tile-zillow .tile-label { font-family: "museo-slab-w01-100", serif; }
+.tile-google .tile-label,
+.tile-realtor .tile-label,
+.tile-facebook .tile-label,
+.tile-experience .tile-label { font-family: "didot-w01-italic", serif; }
+
+.tile-copy {
+  margin: 0 auto;
+  max-width: 280px;
+  color: #000;
+  font-family: "helvetica-w01-light", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18.2px;
+  text-align: center;
+}
+.tile-copy p + p { margin-top: 18.2px; }
+
+.yelp-ask {
+  background: rgb(255, 97, 97);
+  color: #fff;
+  text-align: center;
+  padding: 20px 20px 20px;
+  /* no gap above — kills the thin dark line on phones */
+}
+.yelp-ask h2 {
+  margin: 0 auto 20px;
+  max-width: 280px;
+  font-family: "comic sans ms", "comic-sans-w01-regular", cursive;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: 1.15px;
+  color: #fff;
+}
+.yelp-ask .rule-light { margin-bottom: 15px; }
+.yelp-ask p {
+  margin: 0 auto;
+  max-width: 280px;
+  font-family: "comic sans ms", "comic-sans-w01-regular", cursive;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 30.4px;
+  color: #fff;
+}
+.yelp-ask p + p { margin-top: 0; }
+
+.yelp-cta {
+  position: relative;
+  min-height: 762px;
+  background: #fff;
+  overflow: hidden;
+  text-align: center;
+}
+.yelp-cta .living-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+  opacity: 0.1;
+}
+.yelp-cta-inner {
+  position: relative;
+  z-index: 1;
+  padding: 20px 20px 0;
+}
+.yelp-badge {
+  display: block;
+  width: 210px;
+  height: 138px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 50%;
+  overflow: hidden;
+  text-decoration: none;
+}
+.yelp-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+.yelp-text-link {
+  display: block;
+  margin: 10px auto 10px;
+  max-width: 280px;
+  color: rgb(255, 97, 97);
+  font-family: "futura-lt-w01-light", sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 19px;
+  text-align: center;
+  text-decoration: underline;
+}
+.yelp-help {
+  margin: 0 auto;
+  max-width: 280px;
+  color: #000;
+  font-family: "futura-lt-w01-light", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 25.5px;
+  text-align: center;
+}
+.yelp-help p + p { margin-top: 0; }
+
+.site-footer {
+  position: relative;
+  min-height: 371px;
+  /* transparent so the charcoal page background shows through */
+}
+.footer-bar { display: none; }
+.footer-logo {
+  position: absolute;
+  left: 10px;
+  top: 117px;
+  width: 300px;
+  height: 244px;
+}
+.footer-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+.copyright {
+  position: absolute;
+  left: 25px;
+  top: 71px;
+  width: 220px;
+  margin: 0;
+  color: #fff;
+  font-family: "open sans", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18.2px;
+  text-align: left;
+}
+.social {
+  position: absolute;
+  left: 18px;
+  top: 10px;
+  display: flex;
+  gap: 15px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.social a {
+  display: block;
+  width: 35px;
+  height: 35px;
+}
+.social img {
+  width: 35px;
+  height: 35px;
+  object-fit: cover;
+}
+
+/* ---------- DESKTOP ---------- */
+@media (min-width: 980px) {
+  .hero {
+    height: 731px;
+  }
+  .title {
+    left: 50%;
+    top: 291px;
+    width: 980px;
+    margin-left: -490px;
+    font-size: 87px;
+  }
+  .tagline {
+    left: 50%;
+    top: 411px;
+    width: 980px;
+    margin-left: -490px;
+    font-size: 66px;
+  }
+
+  .intro { height: 1003px; overflow: hidden; }
+  .intro-grid {
+    display: flex;
+    height: 100%;
+  }
+  .intro-photo {
+    flex: 0 0 50%;
+    width: 50%;
+    height: 100%;
+  }
+  .intro-text-wrap {
+    flex: 0 0 50%;
+    width: 50%;
+    height: 100%;
+  }
+  .intro-text {
+    width: 490px;
+    margin: 15px auto 70px;
+    font-size: 28px;
+  }
+  .intro-text p + p { margin-top: 34px; }
+  .intro-text .signoff { margin-top: 34px; }
+  .intro-text .signoff + .signoff { margin-top: 34px; }
+
+  .links {
+    height: 1006px;
+    padding: 70px 0 0;
+  }
+  .links h2 {
+    margin: 0 auto 25px;
+    max-width: 523px;
+    font-size: 44px;
+  }
+  .rule-dark { margin-bottom: 15px; }
+
+  .tiles {
+    display: flex;
+    justify-content: center;
+    width: 980px;
+    margin: 0 auto;
+    align-items: flex-start;
+  }
+  .tile {
+    flex: 0 0 196px;
+    width: 196px;
+    padding: 0;
+    text-align: center;
+  }
+  .tile-zillow .tile-btn,
+  .tile-google .tile-btn,
+  .tile-facebook .tile-btn,
+  .tile-experience .tile-btn,
+  .tile-realtor .tile-btn { margin-top: 44px; }
+  .tile-zillow .tile-btn { width: 165px; height: 217px; }
+  .tile-google .tile-btn { width: 131px; height: 217px; }
+  .tile-realtor .tile-btn { width: 165px; height: 160px; margin-top: 64px; }
+  .tile-facebook .tile-btn { width: 157px; height: 217px; }
+  .tile-experience .tile-btn { width: 157px; height: 217px; }
+
+  .tile-label {
+    font-size: 20px;
+    margin: 30px auto 0;
+  }
+  .tile-zillow .tile-label { width: 89px; }
+  .tile-google .tile-label { width: 88px; }
+  .tile-realtor .tile-label { width: 88px; }
+  .tile-facebook .tile-label { width: 84px; }
+  .tile-experience .tile-label { width: 84px; }
+
+  .tile-copy {
+    margin: 5px auto 0;
+    max-width: none;
+  }
+  .tile-zillow .tile-copy { width: 146px; }
+  .tile-google .tile-copy { width: 145px; }
+  .tile-realtor .tile-copy { width: 145px; }
+  .tile-facebook .tile-copy { width: 139px; }
+  .tile-experience .tile-copy { width: 139px; margin-top: 25px; }
+
+  .yelp-ask {
+    height: 424px;
+    padding: 17px 0 33px;
+  }
+  .yelp-ask h2 {
+    max-width: 525px;
+    margin: 0 auto 20px;
+    font-size: 36px;
+    letter-spacing: 1.8px;
+  }
+  .yelp-ask .rule-light { margin: 0 auto 30px; }
+  .yelp-ask p {
+    max-width: 549px;
+    font-size: 24px;
+    line-height: 38.4px;
+  }
+
+  .yelp-cta {
+    min-height: 0;
+    height: 552px;
+  }
+  .yelp-cta-inner {
+    /* Match the live Wix placement at 1280 (slightly right of center). */
+    width: 414px;
+    margin: 52px 0 0 calc(50% - 640px + 565px);
+    padding: 0;
+    text-align: center;
+  }
+  .yelp-badge {
+    width: 304px;
+    height: 200px;
+    margin: 0 0 21px 45px;
+  }
+  .yelp-text-link {
+    width: 269px;
+    max-width: none;
+    margin: 0 0 30px 73px;
+    font-size: 26px;
+    line-height: 26px;
+  }
+  .yelp-help {
+    width: 414px;
+    max-width: none;
+    margin: 0;
+  }
+
+  .site-footer {
+    height: 241px;
+    min-height: 0;
+  }
+  .footer-bar {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 56px;
+    height: 68px;
+    background: rgba(20, 20, 20, 0.6);
+  }
+  .footer-logo {
+    left: 50%;
+    margin-left: -191px; /* 442 - 640 = -198; 382/2=191 — 442 is 18px left of center */
+    top: -1px;
+    width: 382px;
+    height: 215px;
+  }
+  /* Exact 1280 placement: logo left = 442 */
+  .footer-logo { left: calc(50% - 640px + 442px); margin-left: 0; }
+  .copyright {
+    left: calc(50% - 640px + 175px);
+    top: 80px;
+    width: 269px;
+    font-size: 12px;
+    line-height: 16.8px;
+  }
+  .social {
+    left: calc(50% - 640px + 903px);
+    top: 68px;
+    gap: 10px;
+  }
+  .social a, .social img { width: 39px; height: 39px; }
+}
+
+/* Between 980 and 1279 the calc(50% - 640px + N) offsets can go negative;
+   keep desktop composition readable by not shrinking below the 980 design. */
+@media (min-width: 980px) and (max-width: 1279px) {
+  .yelp-cta-inner {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .yelp-badge { margin-left: auto; margin-right: auto; }
+  .yelp-text-link { margin-left: auto; margin-right: auto; }
+  .footer-logo { left: 50%; margin-left: -191px; }
+  .copyright { left: 150px; }
+  .social { left: auto; right: 150px; }
+}
